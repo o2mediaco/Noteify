@@ -1,0 +1,107 @@
+/* ============================================
+   NOTEIFY DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* === Brand Colors === */
+  --color-navy: #173143;
+  --color-teal: #236477;
+  --color-sage-light: #cfe0da;
+  --color-green-bright: #7dad3e;
+  --color-green-dark: #4b6c2f;
+  --color-sage-green: #a8c383;
+  --color-cream: #fffef7;
+  --color-text: #1c1c1c;
+
+  /* === Semantic Colors === */
+  --color-primary: var(--color-green-bright);
+  --color-primary-hover: var(--color-green-dark);
+  --color-secondary: var(--color-teal);
+  --color-secondary-hover: #1a4d5c;
+  --color-background: var(--color-cream);
+  --color-surface: #ffffff;
+  --color-surface-alt: var(--color-sage-light);
+  --color-sidebar-bg: var(--color-sage-green);
+  --color-sidebar-text: var(--color-navy);
+  --color-sidebar-active: var(--color-green-bright);
+  --color-header-bg: var(--color-navy);
+  --color-link: var(--color-teal);
+  --color-error: #d64545;
+  --color-warning: #e6a23c;
+  --color-success: var(--color-green-bright);
+  --color-locked: #b0b0b0;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-gold: #f59e0b;
+  --color-silver: #9ca3af;
+  --color-bronze: #d97706;
+
+  /* === Typography === */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.75;
+
+  /* === Spacing (8px base) === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+
+  /* === Border Radius === */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 8px rgba(23, 49, 67, 0.08);
+  --shadow-hover: 0 6px 20px rgba(23, 49, 67, 0.14);
+
+  /* === Layout === */
+  --sidebar-width: 260px;
+  --sidebar-collapsed: 72px;
+  --header-height: 64px;
+  --bottom-nav-height: 64px;
+  --content-max-width: 1200px;
+
+  /* === Transitions === */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* === Z-Index === */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sidebar: 250;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}

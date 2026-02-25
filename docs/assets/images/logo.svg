@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" fill="none">
+  <!-- Lightbulb icon above the 'e' -->
+  <circle cx="82" cy="6" r="4" fill="#f59e0b"/>
+  <line x1="82" y1="1" x2="82" y2="-1" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="78.5" y1="2.5" x2="77" y2="1" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="85.5" y1="2.5" x2="87" y2="1" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="76.5" y1="6" x2="75" y2="6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="87.5" y1="6" x2="89" y2="6" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- "noteify" text -->
+  <text x="5" y="34" font-family="Poppins, sans-serif" font-weight="800" font-size="28" fill="#173143" letter-spacing="-0.5">noteify</text>
+</svg>

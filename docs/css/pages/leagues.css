@@ -1,0 +1,195 @@
+/* ============================================
+   LEAGUES PAGE
+   ============================================ */
+
+.leagues-hero {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+  border-radius: var(--radius-xl);
+  color: white;
+  margin-bottom: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.leagues-hero::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.leagues-hero__trophy {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-3);
+}
+
+.leagues-hero__trophy svg {
+  width: 64px;
+  height: 64px;
+  fill: var(--color-gold);
+  filter: drop-shadow(0 4px 12px rgba(245,158,11,0.4));
+}
+
+.leagues-hero__title {
+  font-size: var(--fs-2xl);
+  color: white;
+  margin-bottom: var(--space-2);
+}
+
+.leagues-hero__advance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255,255,255,0.12);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+}
+
+.leagues-hero__advance svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--color-gold);
+}
+
+/* Tiers */
+.leagues-tiers {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.league-tier {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  opacity: 0.5;
+}
+
+.league-tier--active {
+  opacity: 1;
+  background: rgba(255,255,255,0.2);
+}
+
+/* Leaderboard */
+.leaderboard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.leaderboard__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
+}
+
+.leaderboard__row:last-child {
+  border-bottom: none;
+}
+
+.leaderboard__row:hover {
+  background-color: rgba(207, 224, 218, 0.15);
+}
+
+.leaderboard__row--current {
+  background-color: rgba(125, 173, 62, 0.08);
+}
+
+.leaderboard__row--current:hover {
+  background-color: rgba(125, 173, 62, 0.14);
+}
+
+.leaderboard__row--advance-line {
+  border-bottom: 2px dashed var(--color-green-bright);
+}
+
+.leaderboard__rank {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  flex-shrink: 0;
+}
+
+.leaderboard__rank--1 { background: #fef3c7; color: #92400e; }
+.leaderboard__rank--2 { background: #f1f5f9; color: #475569; }
+.leaderboard__rank--3 { background: #fed7aa; color: #9a3412; }
+.leaderboard__rank--default { background: var(--color-sage-light); color: var(--color-navy); }
+
+.leaderboard__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-sage-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  color: var(--color-navy);
+  flex-shrink: 0;
+}
+
+.leaderboard__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.leaderboard__name {
+  font-weight: var(--fw-semibold);
+  color: var(--color-navy);
+}
+
+.leaderboard__streak {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+.leaderboard__streak svg {
+  width: 12px;
+  height: 12px;
+  fill: #f59e0b;
+}
+
+.leaderboard__xp {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  color: var(--color-navy);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+
+.leaderboard__change {
+  width: 24px;
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+}
+
+.leaderboard__change--up { color: var(--color-green-bright); }
+.leaderboard__change--down { color: var(--color-error); }
+.leaderboard__change--same { color: var(--color-muted); }

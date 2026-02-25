@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#7dad3e"/>
+  <text x="16" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="18" fill="#173143">n</text>
+  <circle cx="16" cy="6" r="2.5" fill="#f59e0b"/>
+  <line x1="16" y1="3" x2="16" y2="1" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+  <line x1="13.5" y1="4" x2="12.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+  <line x1="18.5" y1="4" x2="19.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+</svg>

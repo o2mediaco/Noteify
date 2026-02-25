@@ -1,533 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noteify - AI-Powered Study Companion</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noteify — The Ultimate Study App. Scan your notes, take quizzes, and level up your learning.">
+  <meta name="theme-color" content="#173143">
+  <title>Home — Noteify</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            color: #333;
-            line-height: 1.6;
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #87CEEB 0%, #90EE90 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 70% 80%, rgba(255,255,255,0.1) 0%, transparent 40%);
-            animation: float 20s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            50% { transform: translate(-2%, 2%) rotate(1deg); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-
-        .hero-icon {
-            font-size: 5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            color: #1a1a2e;
-            margin-bottom: 0.5rem;
-            letter-spacing: -1px;
-        }
-
-        .hero .tagline {
-            font-size: 1.5rem;
-            color: #2d3436;
-            margin-bottom: 2rem;
-            font-weight: 300;
-        }
-
-        .hero .description {
-            font-size: 1.1rem;
-            color: #444;
-            margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 0.9rem 2rem;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: #1a1a2e;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #16213e;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .btn-secondary {
-            background: rgba(255,255,255,0.9);
-            color: #1a1a2e;
-            border: 2px solid rgba(26,26,46,0.2);
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-
-        /* Tech Badges */
-        .tech-badges {
-            display: flex;
-            gap: 0.75rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 2.5rem;
-        }
-
-        .tech-badge {
-            background: rgba(255,255,255,0.7);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #555;
-            backdrop-filter: blur(10px);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 6rem 2rem;
-            background: #fafafa;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1a1a2e;
-            margin-bottom: 1rem;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.15rem;
-            color: #666;
-            margin-bottom: 4rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: white;
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.3rem;
-            color: #1a1a2e;
-            margin-bottom: 0.75rem;
-        }
-
-        .feature-card p {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        /* Gamification Section */
-        .gamification {
-            padding: 6rem 2rem;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: white;
-        }
-
-        .gamification .section-title {
-            color: white;
-        }
-
-        .gamification .section-subtitle {
-            color: rgba(255,255,255,0.7);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .stat-card {
-            text-align: center;
-            padding: 2rem;
-            background: rgba(255,255,255,0.08);
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .stat-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .stat-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: rgba(255,255,255,0.95);
-        }
-
-        .stat-card p {
-            color: rgba(255,255,255,0.6);
-            font-size: 0.9rem;
-        }
-
-        /* Architecture Section */
-        .architecture {
-            padding: 6rem 2rem;
-            background: white;
-        }
-
-        .arch-container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .tech-stack {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .tech-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1.5rem;
-            background: #f8f9fa;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .tech-item:hover {
-            background: #f0f4f8;
-        }
-
-        .tech-item-icon {
-            font-size: 2rem;
-            flex-shrink: 0;
-        }
-
-        .tech-item h4 {
-            font-size: 1rem;
-            color: #1a1a2e;
-            margin-bottom: 0.3rem;
-        }
-
-        .tech-item p {
-            color: #666;
-            font-size: 0.85rem;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 6rem 2rem;
-            text-align: center;
-            background: linear-gradient(135deg, #90EE90 0%, #87CEEB 100%);
-        }
-
-        .cta-section h2 {
-            font-size: 2.5rem;
-            color: #1a1a2e;
-            margin-bottom: 1rem;
-        }
-
-        .cta-section p {
-            font-size: 1.15rem;
-            color: #444;
-            margin-bottom: 2rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Footer */
-        footer {
-            padding: 2rem;
-            text-align: center;
-            background: #1a1a2e;
-            color: rgba(255,255,255,0.5);
-            font-size: 0.9rem;
-        }
-
-        footer a {
-            color: #87CEEB;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero .tagline {
-                font-size: 1.2rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages/home.css">
 </head>
-<body>
+<body class="page-home page-loading" data-page="home">
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-icon">📚</div>
-            <h1>Noteify</h1>
-            <p class="tagline">AI-Powered Study Companion</p>
-            <p class="description">
-                Scan your notes, generate personalized quizzes, and master any subject with
-                intelligent spaced repetition. Study smarter, not harder.
-            </p>
-            <div class="cta-buttons">
-                <a href="https://github.com/eyesach/Noteify" class="btn btn-primary">
-                    View on GitHub
-                </a>
-                <a href="#features" class="btn btn-secondary">
-                    Explore Features
-                </a>
-            </div>
-            <div class="tech-badges">
-                <span class="tech-badge">React Native</span>
-                <span class="tech-badge">Expo SDK 54</span>
-                <span class="tech-badge">TypeScript</span>
-                <span class="tech-badge">Firebase</span>
-                <span class="tech-badge">AI-Powered</span>
-            </div>
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar__logo">
+      <!-- Noteify Logo -->
+      <svg class="sidebar__logo-img" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#7dad3e"/>
+        <text x="16" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="18" fill="#173143">n</text>
+        <circle cx="16" cy="6" r="2.5" fill="#f59e0b"/>
+        <line x1="16" y1="3" x2="16" y2="1.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+        <line x1="13.5" y1="4" x2="12.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+        <line x1="18.5" y1="4" x2="19.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <span class="sidebar__logo-text">noteify</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <!-- Home -->
+      <a href="index.html" class="sidebar__link sidebar__link--active" aria-current="page">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </span>
+        <span class="sidebar__label">Home</span>
+      </a>
+
+      <!-- Journey -->
+      <a href="journey.html" class="sidebar__link">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+        </span>
+        <span class="sidebar__label">Journey</span>
+      </a>
+
+      <!-- Profile -->
+      <a href="profile.html" class="sidebar__link">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </span>
+        <span class="sidebar__label">Profile</span>
+      </a>
+
+      <!-- Friends -->
+      <a href="friends.html" class="sidebar__link">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </span>
+        <span class="sidebar__label">Friends</span>
+      </a>
+
+      <!-- Badges -->
+      <a href="badges.html" class="sidebar__link">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </span>
+        <span class="sidebar__label">Badges</span>
+      </a>
+
+      <!-- Leagues -->
+      <a href="leagues.html" class="sidebar__link">
+        <span class="sidebar__icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+        </span>
+        <span class="sidebar__label">Leagues</span>
+      </a>
+
+      <div class="sidebar__divider"></div>
+
+      <!-- More Section -->
+      <div class="sidebar__more">
+        <button class="sidebar__link sidebar__more-toggle" id="sidebar-more-toggle" aria-expanded="false">
+          <span class="sidebar__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+          </span>
+          <span class="sidebar__label">More</span>
+          <span class="sidebar__chevron">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </button>
+        <div class="sidebar__more-dropdown" id="sidebar-more-dropdown" hidden>
+          <a href="shop.html" class="sidebar__link">
+            <span class="sidebar__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </span>
+            <span class="sidebar__label">Shop</span>
+          </a>
+          <a href="notes.html" class="sidebar__link">
+            <span class="sidebar__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </span>
+            <span class="sidebar__label">Notes</span>
+          </a>
+          <a href="calendar.html" class="sidebar__link">
+            <span class="sidebar__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+            </span>
+            <span class="sidebar__label">Calendar</span>
+          </a>
+          <a href="pricing.html" class="sidebar__link">
+            <span class="sidebar__icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </span>
+            <span class="sidebar__label">Pricing</span>
+          </a>
         </div>
-    </section>
+      </div>
+    </nav>
+  </aside>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <h2 class="section-title">Core Features</h2>
-        <p class="section-subtitle">
-            Everything you need to transform your study sessions into effective learning experiences.
-        </p>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">📷</div>
-                <h3>Smart Note Scanning</h3>
-                <p>Capture your handwritten or printed notes using your camera. Our OCR technology extracts text and organizes it automatically into searchable, tagged notes.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🧠</div>
-                <h3>AI Quiz Generation</h3>
-                <p>Automatically generate personalized quizzes from your scanned notes. Choose difficulty levels and track your performance with detailed score breakdowns.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📅</div>
-                <h3>Spaced Repetition</h3>
-                <p>Science-backed study scheduling that reviews material at optimal intervals. Never forget what you've learned with intelligent review reminders.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Study Dashboard</h3>
-                <p>Track your daily goals, streaks, and overall progress. Visual analytics show your study patterns and help you stay on top of upcoming tests.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🏆</div>
-                <h3>Gamified Learning</h3>
-                <p>Earn gems, level up, and compete on leaderboards. Daily challenges and achievements keep you motivated to study consistently every day.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">👤</div>
-                <h3>Personal Profile</h3>
-                <p>Track your learning stats, achievements, and study streaks. See your accuracy trends and celebrate milestones as you level up your knowledge.</p>
-            </div>
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- HEADER BAR -->
+    <header class="header" role="banner">
+      <button class="header__hamburger mobile-only" id="hamburger" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="header__spacer"></div>
+      <div class="header__stats">
+        <!-- XP -->
+        <div class="header__stat" title="Experience Points">
+          <span class="header__stat-icon">
+            <svg viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span class="header__stat-value" id="header-xp">0</span>
         </div>
-    </section>
-
-    <!-- Gamification Section -->
-    <section class="gamification">
-        <h2 class="section-title">Stay Motivated</h2>
-        <p class="section-subtitle">
-            Built-in gamification keeps you coming back for more learning every day.
-        </p>
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-icon">🔥</div>
-                <h3>Day Streaks</h3>
-                <p>Build study habits with daily streak tracking</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">💎</div>
-                <h3>Gem Rewards</h3>
-                <p>Earn gems for completing quizzes and challenges</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">⭐</div>
-                <h3>Level System</h3>
-                <p>Gain XP and level up as you study more</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon">🏅</div>
-                <h3>Leaderboards</h3>
-                <p>Compete with friends and other students</p>
-            </div>
+        <!-- Sand Dollars -->
+        <div class="header__stat" title="Sand Dollars">
+          <span class="header__stat-icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#236477"/><text x="12" y="16.5" text-anchor="middle" fill="white" font-family="Poppins" font-size="11" font-weight="700">$</text></svg>
+          </span>
+          <span class="header__stat-value" id="header-sand-dollars">0</span>
         </div>
-    </section>
-
-    <!-- Architecture Section -->
-    <section class="architecture">
-        <div class="arch-container">
-            <h2 class="section-title">Built With</h2>
-            <p class="section-subtitle">
-                Modern, production-ready technology stack designed for performance and scalability.
-            </p>
-            <div class="tech-stack">
-                <div class="tech-item">
-                    <div class="tech-item-icon">⚛️</div>
-                    <div>
-                        <h4>React Native 0.81</h4>
-                        <p>Cross-platform mobile development with native performance</p>
-                    </div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-item-icon">🚀</div>
-                    <div>
-                        <h4>Expo SDK 54</h4>
-                        <p>Streamlined development workflow with OTA updates</p>
-                    </div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-item-icon">🔷</div>
-                    <div>
-                        <h4>TypeScript 5.9</h4>
-                        <p>Type-safe code with enhanced developer experience</p>
-                    </div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-item-icon">🔥</div>
-                    <div>
-                        <h4>Firebase</h4>
-                        <p>Authentication, Firestore database, and cloud storage</p>
-                    </div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-item-icon">🧭</div>
-                    <div>
-                        <h4>React Navigation 7</h4>
-                        <p>Fluid navigation with bottom tabs and stack navigators</p>
-                    </div>
-                </div>
-                <div class="tech-item">
-                    <div class="tech-item-icon">🎨</div>
-                    <div>
-                        <h4>Custom Design System</h4>
-                        <p>Consistent theme with colors, typography, and spacing</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <h2>Ready to Study Smarter?</h2>
-        <p>Check out the source code and start contributing to Noteify today.</p>
-        <a href="https://github.com/eyesach/Noteify" class="btn btn-primary">
-            View Source Code
+        <!-- Notifications -->
+        <button class="header__bell" aria-label="3 notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="header__bell-dot"></span>
+        </button>
+        <!-- Avatar -->
+        <a href="profile.html" class="header__avatar" title="View profile">
+          <div class="avatar avatar--sm avatar--placeholder avatar--ring" style="background-color: var(--color-sage-light);">A</div>
         </a>
-    </section>
+      </div>
+    </header>
 
-    <!-- Footer -->
-    <footer>
-        <p>Noteify &copy; 2026 &mdash; Built with ❤️ | <a href="https://github.com/eyesach/Noteify">GitHub</a></p>
-    </footer>
+    <!-- MAIN CONTENT -->
+    <main class="content" id="main-content" role="main">
+      <div class="home-grid">
 
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner" aria-label="Welcome">
+          <div class="welcome-banner__content">
+            <p class="welcome-banner__greeting" id="welcome-greeting">Good evening</p>
+            <h1 class="welcome-banner__name">Welcome Back, Ava!</h1>
+            <p class="welcome-banner__subtitle">You're on a roll — keep the momentum going and crush your goals today.</p>
+
+            <div class="welcome-banner__level">
+              <span class="welcome-banner__level-badge">Lv. 1 Beginner</span>
+              <div class="welcome-banner__level-bar">
+                <div class="progress">
+                  <div class="progress__bar" data-width="62" style="width: 0%"></div>
+                </div>
+              </div>
+              <span class="welcome-banner__level-text">1,240 / 2,000 XP</span>
+            </div>
+          </div>
+
+          <div class="welcome-banner__illustration" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="90" stroke="#173143" stroke-width="2" opacity="0.3"/>
+              <circle cx="100" cy="100" r="60" stroke="#173143" stroke-width="2" opacity="0.2"/>
+              <circle cx="100" cy="100" r="30" stroke="#173143" stroke-width="2" opacity="0.1"/>
+              <path d="M100 40 L110 70 L140 70 L115 90 L125 120 L100 100 L75 120 L85 90 L60 70 L90 70 Z" fill="#173143" opacity="0.15"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- DAILY QUESTS -->
+        <section class="home-section animate-on-scroll" aria-label="Daily Quests">
+          <div class="home-section__header">
+            <div class="home-section__icon" style="background-color: #fef3c7;">
+              <svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+            </div>
+            <h2 class="home-section__title">Daily Quests</h2>
+            <span class="home-section__badge">2 of 3</span>
+          </div>
+          <div class="quests-list" id="quests-list">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- STREAK + QUICK ACCESS ROW -->
+        <div class="home-duo-row">
+
+          <!-- STREAK WIDGET -->
+          <section class="streak-widget animate-on-scroll" aria-label="Study Streak">
+            <div class="streak-widget__flame">
+              <svg viewBox="0 0 24 24">
+                <defs>
+                  <linearGradient id="flame-gradient" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="50%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#ef4444"/>
+                  </linearGradient>
+                </defs>
+                <path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z" fill="url(#flame-gradient)"/>
+              </svg>
+            </div>
+            <div class="streak-widget__count" id="streak-count">0</div>
+            <div class="streak-widget__label">Day Streak</div>
+            <div class="streak-days" id="streak-days">
+              <!-- Rendered by JS -->
+            </div>
+          </section>
+
+          <!-- QUICK ACCESS -->
+          <section class="animate-on-scroll" aria-label="Quick Actions">
+            <div class="home-section__header">
+              <div class="home-section__icon" style="background-color: rgba(35, 100, 119, 0.1);">
+                <svg viewBox="0 0 24 24" fill="#236477"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h2 class="home-section__title">Quick Start</h2>
+            </div>
+            <div class="quick-access-grid">
+              <button class="quick-card quick-card--study" onclick="window.location.href='journey.html'">
+                <div class="quick-card__top">
+                  <div class="quick-card__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                  </div>
+                  <div class="quick-card__arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="quick-card__bottom">
+                  <div class="quick-card__title">Continue Studying</div>
+                  <div class="quick-card__desc">Geometry — Transformations</div>
+                </div>
+              </button>
+              <button class="quick-card quick-card--quiz" onclick="window.location.href='journey.html'">
+                <div class="quick-card__top">
+                  <div class="quick-card__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-navy)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                  </div>
+                  <div class="quick-card__arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-navy)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                </div>
+                <div class="quick-card__bottom">
+                  <div class="quick-card__title">Start a Quiz</div>
+                  <div class="quick-card__desc">Test your knowledge</div>
+                </div>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <section class="card animate-on-scroll" aria-label="Recent Activity">
+          <div class="home-section__header" style="margin-bottom: var(--space-2);">
+            <div class="home-section__icon" style="background-color: rgba(125, 173, 62, 0.1);">
+              <svg viewBox="0 0 24 24" fill="#7dad3e"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            </div>
+            <h2 class="home-section__title">Recent Activity</h2>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav mobile-only" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html" class="bottom-nav__item bottom-nav__item--active">
+      <span class="bottom-nav__icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </span>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a href="journey.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>
+      </span>
+      <span class="bottom-nav__label">Journey</span>
+    </a>
+    <a href="profile.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </span>
+      <span class="bottom-nav__label">Profile</span>
+    </a>
+    <a href="friends.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      </span>
+      <span class="bottom-nav__label">Friends</span>
+    </a>
+    <button class="bottom-nav__item" id="bottom-nav-more" aria-label="More options" aria-expanded="false">
+      <span class="bottom-nav__icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </span>
+      <span class="bottom-nav__label">More</span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MORE PANEL -->
+  <div class="more-panel" id="more-panel">
+    <a href="badges.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+      Badges
+    </a>
+    <a href="leagues.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></span>
+      Leagues
+    </a>
+    <a href="shop.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1z"/></svg></span>
+      Shop
+    </a>
+    <a href="notes.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span>
+      Notes
+    </a>
+    <a href="calendar.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></span>
+      Calendar
+    </a>
+    <a href="pricing.html" class="more-panel__link">
+      <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span>
+      Pricing
+    </a>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" hidden aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal__content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="data/mock-data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/home.js"></script>
 </body>
 </html>

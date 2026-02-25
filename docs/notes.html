@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noteify — Manage and organize your scanned notes.">
+  <meta name="theme-color" content="#173143">
+  <title>Notes — Noteify</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/pages/notes.css">
+</head>
+<body class="page-notes page-loading" data-page="notes">
+
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+    <div class="sidebar__logo">
+      <svg class="sidebar__logo-img" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#7dad3e"/>
+        <text x="16" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="18" fill="#173143">n</text>
+        <circle cx="16" cy="6" r="2.5" fill="#f59e0b"/>
+        <line x1="16" y1="3" x2="16" y2="1.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+        <line x1="13.5" y1="4" x2="12.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+        <line x1="18.5" y1="4" x2="19.5" y2="2.5" stroke="#f59e0b" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <span class="sidebar__logo-text">noteify</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <a href="index.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+        <span class="sidebar__label">Home</span>
+      </a>
+      <a href="journey.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></span>
+        <span class="sidebar__label">Journey</span>
+      </a>
+      <a href="profile.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+        <span class="sidebar__label">Profile</span>
+      </a>
+      <a href="friends.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+        <span class="sidebar__label">Friends</span>
+      </a>
+      <a href="badges.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+        <span class="sidebar__label">Badges</span>
+      </a>
+      <a href="leagues.html" class="sidebar__link">
+        <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg></span>
+        <span class="sidebar__label">Leagues</span>
+      </a>
+
+      <div class="sidebar__divider"></div>
+
+      <div class="sidebar__more">
+        <button class="sidebar__link sidebar__more-toggle" id="sidebar-more-toggle" aria-expanded="false">
+          <span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+          <span class="sidebar__label">More</span>
+          <span class="sidebar__chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </button>
+        <div class="sidebar__more-dropdown" id="sidebar-more-dropdown" hidden>
+          <a href="shop.html" class="sidebar__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></span><span class="sidebar__label">Shop</span></a>
+          <a href="notes.html" class="sidebar__link sidebar__link--active" aria-current="page"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span><span class="sidebar__label">Notes</span></a>
+          <a href="calendar.html" class="sidebar__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg></span><span class="sidebar__label">Calendar</span></a>
+          <a href="pricing.html" class="sidebar__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span><span class="sidebar__label">Pricing</span></a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper">
+
+    <!-- HEADER BAR -->
+    <header class="header" role="banner">
+      <button class="header__hamburger mobile-only" id="hamburger" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="header__spacer"></div>
+      <div class="header__stats">
+        <div class="header__stat" title="Experience Points">
+          <span class="header__stat-icon"><svg viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="header__stat-value" id="header-xp">0</span>
+        </div>
+        <div class="header__stat" title="Sand Dollars">
+          <span class="header__stat-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#236477"/><text x="12" y="16.5" text-anchor="middle" fill="white" font-family="Poppins" font-size="11" font-weight="700">$</text></svg></span>
+          <span class="header__stat-value" id="header-sand-dollars">0</span>
+        </div>
+        <button class="header__bell" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span class="header__bell-dot"></span>
+        </button>
+        <a href="profile.html" class="header__avatar" title="View profile">
+          <div class="avatar avatar--sm avatar--placeholder avatar--ring" style="background-color: var(--color-sage-light);">A</div>
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="content" id="main-content" role="main">
+
+      <!-- Page Header -->
+      <div class="notes-page-header animate-on-scroll">
+        <h1>My Notes</h1>
+        <button class="btn btn--primary" onclick="showToast('Camera / file picker would open here')">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" style="margin-right:6px"><path d="M9.4 10.5l4.77-8.26C13.47 2.09 12.75 2 12 2c-2.4 0-4.6.85-6.32 2.25l3.66 6.35.06-.1zM21.54 9c-.92-2.92-3.15-5.26-6-6.34L11.88 9h9.66zm.26 1h-7.49l.29.5 4.76 8.25C21 16.97 22 14.61 22 12c0-.69-.07-1.35-.2-2zM8.54 12l-3.9-6.75C3.01 7.03 2 9.39 2 12c0 .69.07 1.35.2 2h7.49l-1.15-2zm-6.08 3c.92 2.92 3.15 5.26 6 6.34L12.12 15H2.46zm11.27 0l-3.9 6.76c.7.15 1.42.24 2.17.24 2.4 0 4.6-.85 6.32-2.25l-3.66-6.35-.93 1.6z"/></svg>
+          Scan Notes
+        </button>
+      </div>
+
+      <!-- Notes Layout -->
+      <div class="notes-layout">
+
+        <!-- Folder Sidebar -->
+        <aside class="notes-folders" id="notes-folders">
+          <!-- Rendered by JS -->
+        </aside>
+
+        <!-- Notes Main Area -->
+        <div class="notes-main">
+
+          <!-- Toolbar -->
+          <div class="notes-toolbar animate-on-scroll">
+            <div class="notes-toolbar__search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="notes-toolbar__search-icon">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" class="input" id="notes-search" placeholder="Search notes..." aria-label="Search notes">
+            </div>
+            <select class="select" id="notes-sort" aria-label="Sort notes">
+              <option value="date">Sort by Date</option>
+              <option value="name">Sort by Name</option>
+              <option value="subject">Sort by Subject</option>
+            </select>
+            <div class="notes-view-toggle">
+              <button class="notes-view-toggle__btn notes-view-toggle__btn--active" data-view="grid" aria-label="Grid view">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm0 10h8v8H3v-8zM13 3h8v8h-8V3zm0 10h8v8h-8v-8z"/></svg>
+              </button>
+              <button class="notes-view-toggle__btn" data-view="list" aria-label="List view">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Upload Zone -->
+          <div class="upload-zone" id="upload-zone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="upload-zone__icon">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="upload-zone__text">
+              <strong>Drag & drop your notes here</strong><br>
+              <span style="color: var(--color-muted);">or click to scan with camera</span>
+            </div>
+          </div>
+
+          <!-- Notes Content -->
+          <div id="notes-content">
+            <!-- Rendered by JS -->
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav mobile-only" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>
+      <span class="bottom-nav__label">Home</span>
+    </a>
+    <a href="journey.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg></span>
+      <span class="bottom-nav__label">Journey</span>
+    </a>
+    <a href="profile.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+      <span class="bottom-nav__label">Profile</span>
+    </a>
+    <a href="friends.html" class="bottom-nav__item">
+      <span class="bottom-nav__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+      <span class="bottom-nav__label">Friends</span>
+    </a>
+    <button class="bottom-nav__item" id="bottom-nav-more" aria-label="More options" aria-expanded="false">
+      <span class="bottom-nav__icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>
+      <span class="bottom-nav__label">More</span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MORE PANEL -->
+  <div class="more-panel" id="more-panel">
+    <a href="badges.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>Badges</a>
+    <a href="leagues.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg></span>Leagues</a>
+    <a href="shop.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1z"/></svg></span>Shop</a>
+    <a href="notes.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></span>Notes</a>
+    <a href="calendar.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg></span>Calendar</a>
+    <a href="pricing.html" class="more-panel__link"><span class="sidebar__icon"><svg viewBox="0 0 24 24" fill="var(--color-navy)"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></span>Pricing</a>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal-overlay" hidden aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal__content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="data/mock-data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/notes.js"></script>
+</body>
+</html>
